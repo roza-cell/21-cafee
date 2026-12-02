@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21 café — مینیوی ئەلیکترۆنی</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgCream: '#F6F4EF',
+                        cardCream: '#EFECE4',
+                        inkBrown: '#6E4730',
+                        inkDark: '#4A2E1B',
+                        mutedBrown: '#8A654D',
+                        borderTan: '#E2D9CC'
+                    },
+                    fontFamily: {
+                        arabic: ['Noto Naskh Arabic', 'Noto Sans Arabic', 'sans-serif'],
+                        sansAr: ['Noto Sans Arabic', 'Plus Jakarta Sans', 'sans-serif'],
+                        latin: ['Plus Jakarta Sans', 'Playfair Display', 'sans-serif'],
+                        serifDisplay: ['Playfair Display', 'Noto Naskh Arabic', 'serif']
+                    },
+                    boxShadow: {
+                        menuCard: '0 8px 24px -8px rgba(74, 46, 27, 0.08), 0 2px 6px -1px rgba(74, 46, 27, 0.04)',
+                        shapeInset: 'inset 0 2px 10px rgba(110, 71, 48, 0.06), 0 6px 14px -4px rgba(110, 71, 48, 0.09)',
+                        modalPop: '0 24px 60px -15px rgba(74, 46, 27, 0.28)'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html, body {
+            background-color: #F6F4EF;
+            color: #6E4730;
+            font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Hide scrollbars on horizontal pill strips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Distinct PDF-inspired shaped frames for item visuals */
+        .frame-pill {
+            border-radius: 9999px;
+        }
+        .frame-arch {
+            border-radius: 9999px 9999px 26px 26px;
+        }
+        .frame-squircle {
+            border-radius: 34px;
+        }
+        .frame-glass {
+            border-radius: 26px 26px 42px 42px;
+        }
+        .frame-plate {
+            border-radius: 50%;
+        }
+        .frame-box {
+            border-radius: 22px 22px 32px 32px;
+        }
+
+        .shape-well {
+            background: radial-gradient(circle at 50% 30%, #FFFFFF 0%, #F5F1E8 68%, #EAE3D5 100%);
+            border: 1.5px solid #E2D9CC;
+        }
+
+        @keyframes modalReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal-panel-anim {
+            animation: modalReveal 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F6F4EF] text-[#6E4730] selection:bg-[#6E4730] selection:text-[#F6F4EF]">
+
+    <!-- Sticky Header with 21 café Emblem, Language Switcher, View Toggle & Modals -->
+    <header class="sticky top-0 z-30 bg-[#F6F4EF]/95 backdrop-blur-md border-b border-[#E2D9CC] shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 space-y-3">
+            <!-- Top Row: Emblem + Title + Primary Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <!-- Circular 21 café Emblem -->
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full shrink-0 shadow-md flex items-center justify-center bg-[#121212] border-2 border-[#E2D9CC]">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="21 café logo">
+                            <circle cx="60" cy="60" r="56" fill="#121212" />
+                            <!-- Hand-brushed white ring -->
+                            <path d="M60 10 C88 10 110 32 110 60 C110 88 88 110 60 110 C32 110 10 88 10 60 C10 36 27 16 50 11"
+                                  fill="none" stroke="#F8F7F4" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="195 14 110 12" />
+                            <path d="M60 15.5 C84.8 15.5 104.5 35.2 104.5 60 C104.5 84.8 84.8 104.5 60 104.5 C35.2 104.5 15.5 84.8 15.5 60 C15.5 39 30 21.3 49.5 16.7"
+                                  fill="none" stroke="#F8F7F4" stroke-width="2.2" stroke-linecap="round" opacity="0.88" />
+                            <!-- Bold 21 -->
+                            <text x="60" y="64" text-anchor="middle" fill="#FFFFFF"
+                                  font-family="'Playfair Display', Georgia, serif" font-weight="800" font-size="44" letter-spacing="-1">21</text>
+                            <!-- Thin horizontal rule -->
+                            <line x1="34" y1="72" x2="86" y2="72" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                            <!-- café text -->
+                            <text x="60" y="88" text-anchor="middle" fill="#FFFFFF"
+                                  font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="16" letter-spacing="0.5">café</text>
+                        </svg>
+                    </div>
+
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h1 id="cafeBrandTitle" class="text-xl sm:text-2xl font-extrabold text-[#4A2E1B] tracking-tight truncate">21 café</h1>
+                            <span id="pageBadgeCount" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EFECE4] text-[#6E4730] border border-[#E2D9CC]">
+                                ١٠ لاپەڕە
+                            </span>
+                        </div>
+                        <p id="cafeSubtitle" class="text-xs sm:text-sm text-[#8A654D] font-medium truncate mt-0.5">
+                            مینیوی فەرمی کۆفی، چا، ئایس کۆفی، شەیک و شیرینی
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right/End Action Buttons: View Toggle, Menu List Modal, Orders Modal -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="viewModeBtn" type="button" onclick="toggleViewMode()"
+                            class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#EFECE4] hover:bg-[#E5DFD3] text-[#4A2E1B] border border-[#E2D9CC] transition active:scale-95">
+                        پەڕە بە پەڕە
+                    </button>
+
+                    <button id="menuListBtn" type="button" onclick="openMenuListModal()"
+                            class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#EFECE4] hover:bg-[#E5DFD3] text-[#4A2E1B] border border-[#E2D9CC] transition active:scale-95 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-[#6E4730]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <span id="menuListBtnLabel">لیستی مینیو</span>
+                    </button>
+
+                    <button id="ordersBtn" type="button" onclick="openOrdersModal()"
+                            class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#6E4730] hover:bg-[#4A2E1B] text-[#F6F4EF] shadow-xs transition active:scale-95 flex items-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                        <span id="ordersBtnLabel">داواکارییەکان</span>
+                        <span id="ordersBadge" class="bg-[#F6F4EF] text-[#4A2E1B] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Second Row: Language Selector Pills -->
+            <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pt-0.5">
+                <div class="flex items-center gap-1.5 bg-[#EFECE4] p-1 rounded-2xl border border-[#E2D9CC] shrink-0">
+                    <button type="button" data-lang="ckb" onclick="setLanguage('ckb')" class="lang-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                        کوردی سۆرانی
+                    </button>
+                    <button type="button" data-lang="kmr" onclick="setLanguage('kmr')" class="lang-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                        کوردی بادینی
+                    </button>
+                    <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                        English
+                    </button>
+                    <button type="button" data-lang="ar" onclick="setLanguage('ar')" class="lang-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                        العربية
+                    </button>
+                </div>
+
+                <!-- Quick Category Navigation Strip -->
+                <div id="categoryStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 space-y-12">
+        <!-- Menu Pages Container -->
+        <div id="menuPagesRoot" class="space-y-12"></div>
+
+        <!-- Page-by-Page Navigation Bar (Visible in Page-by-Page Mode) -->
+        <div id="pageStepControls" class="hidden bg-[#EFECE4] border border-[#E2D9CC] rounded-3xl p-4 flex items-center justify-between gap-3 shadow-menuCard">
+            <button id="prevPageBtn" type="button" onclick="stepPage(-1)"
+                    class="px-4 py-2.5 rounded-2xl bg-[#6E4730] hover:bg-[#4A2E1B] disabled:opacity-40 text-[#F6F4EF] text-xs sm:text-sm font-bold transition">
+                <span id="prevPageLabel">لاپەڕەی پێشوو</span>
+            </button>
+
+            <div class="text-center">
+                <div id="currentPageIndicator" class="text-sm sm:text-base font-extrabold text-[#4A2E1B]"></div>
+                <div id="currentPageTitleSub" class="text-xs text-[#8A654D] font-semibold mt-0.5"></div>
+            </div>
+
+            <button id="nextPageBtn" type="button" onclick="stepPage(1)"
+                    class="px-4 py-2.5 rounded-2xl bg-[#6E4730] hover:bg-[#4A2E1B] disabled:opacity-40 text-[#F6F4EF] text-xs sm:text-sm font-bold transition">
+                <span id="nextPageLabel">لاپەڕەی دواتر</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer with small bottom credit -->
+    <footer class="bg-[#EFECE4] border-t border-[#E2D9CC] py-6 text-center mt-10">
+        <div class="max-w-6xl mx-auto px-4 space-y-1.5">
+            <p class="font-extrabold text-sm text-[#4A2E1B]">21 café</p>
+            <p id="footerTagline" class="text-xs text-[#8A654D]">مینیوی فەرمی کافێ • هەموو نرخەکان بە دینار</p>
+            <p class="text-[11px] text-[#8A654D] pt-2 tracking-wide">create by vinwar_kawa</p>
+        </div>
+    </footer>
+
+    <!-- Centered Order Summary Modal (NO WhatsApp, Copy, or Print buttons) -->
+    <div id="ordersModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="position: fixed; inset: 0; display: none; align-items: center; justify-content: center;">
+        <div onclick="closeOrdersModal()" class="fixed inset-0 bg-[#4A2E1B]/45 backdrop-blur-xs"></div>
+
+        <div class="relative z-10 w-full max-w-lg bg-[#F6F4EF] border border-[#E2D9CC] rounded-3xl shadow-modalPop flex flex-col max-h-[85vh] modal-panel-anim overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 bg-[#EFECE4] border-b border-[#E2D9CC] flex items-center justify-between">
+                <h2 id="ordersModalTitle" class="text-lg font-extrabold text-[#4A2E1B]">داواکارییەکان</h2>
+                <button type="button" onclick="closeOrdersModal()" aria-label="Close"
+                        class="w-9 h-9 rounded-xl bg-[#F6F4EF] hover:bg-[#E2D9CC] text-[#4A2E1B] flex items-center justify-center font-bold transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Selected Items List -->
+            <div id="ordersItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+            <!-- Total & Clear / Close Buttons Only -->
+            <div class="px-5 py-4 bg-[#EFECE4] border-t border-[#E2D9CC] space-y-4">
+                <div class="flex items-center justify-between">
+                    <span id="ordersTotalLabel" class="text-sm font-bold text-[#6E4730]">کۆی گشتی</span>
+                    <span id="ordersTotalAmount" class="text-xl font-extrabold text-[#4A2E1B]">0 د.ع</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="clearOrdersBtn" type="button" onclick="clearOrders()"
+                            class="py-2.5 px-4 rounded-2xl bg-[#F6F4EF] hover:bg-[#E8E1D5] text-[#6E4730] border border-[#E2D9CC] text-xs sm:text-sm font-extrabold transition">
+                        پاککردنەوەی لیست
+                    </button>
+                    <button id="closeOrdersBtn" type="button" onclick="closeOrdersModal()"
+                            class="py-2.5 px-4 rounded-2xl bg-[#6E4730] hover:bg-[#4A2E1B] text-[#F6F4EF] text-xs sm:text-sm font-extrabold transition">
+                        داخستن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Centered Menu List Modal (All Categories & Items) -->
+    <div id="menuListModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="position: fixed; inset: 0; display: none; align-items: center; justify-content: center;">
+        <div onclick="closeMenuListModal()" class="fixed inset-0 bg-[#4A2E1B]/45 backdrop-blur-xs"></div>
+
+        <div class="relative z-10 w-full max-w-2xl bg-[#F6F4EF] border border-[#E2D9CC] rounded-3xl shadow-modalPop flex flex-col max-h-[86vh] modal-panel-anim overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 bg-[#EFECE4] border-b border-[#E2D9CC] flex items-center justify-between">
+                <h2 id="menuListModalTitle" class="text-lg font-extrabold text-[#4A2E1B]">لیستی مینیو</h2>
+                <button type="button" onclick="closeMenuListModal()" aria-label="Close"
+                        class="w-9 h-9 rounded-xl bg-[#F6F4EF] hover:bg-[#E2D9CC] text-[#4A2E1B] flex items-center justify-center font-bold transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- All Categories & Items -->
+            <div id="menuListModalBody" class="flex-1 overflow-y-auto p-5 space-y-6"></div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3.5 bg-[#EFECE4] border-t border-[#E2D9CC] flex justify-end">
+                <button id="closeMenuListBtn" type="button" onclick="closeMenuListModal()"
+                        class="py-2 px-5 rounded-2xl bg-[#6E4730] hover:bg-[#4A2E1B] text-[#F6F4EF] text-xs sm:text-sm font-extrabold transition">
+                    داخستن
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // UI TRANSLATIONS (Sorani 'ckb', Badini 'kmr', English 'en', Arabic 'ar')
+        // =====================================================================
+        const UI_TEXT = {
+            ckb: {
+                dir: 'rtl',
+                subtitle: 'مینیوی فەرمی کۆفی، چا، ئایس کۆفی، شەیک و شیرینی',
+                pagesBadge: '١٠ لاپەڕە',
+                allPagesBtn: 'هەموو لاپەڕەکان',
+                stepPagesBtn: 'پەڕە بە پەڕە',
+                menuListBtn: 'لیستی مینیو',
+                ordersBtn: 'داواکارییەکان',
+                ordersModalTitle: 'داواکارییەکان',
+                menuListModalTitle: 'لیستی مینیو',
+                emptyOrders: 'هیچ داواکارییەک هەڵنەبژێردراوە.',
+                totalLabel: 'کۆی گشتی',
+                clearBtn: 'پاککردنەوەی لیست',
+                closeBtn: 'داخستن',
+                addBtn: 'زیادکردن',
+                jumpBtn: 'بینین',
+                currency: 'د.ع',
+                pagePrefix: 'لاپەڕەی',
+                ofPrefix: 'لە',
+                prevPage: 'لاپەڕەی پێشوو',
+                nextPage: 'لاپەڕەی دواتر',
+                footerTagline: 'مینیوی فەرمی کافێ • هەموو نرخەکان بە دینار'
+            },
+            kmr: {
+                dir: 'rtl',
+                subtitle: 'مینیوا فەرمی یا کۆفی، چای، ئایس کۆفی، شەیک و شریناهیا',
+                pagesBadge: '١٠ لاپەڕە',
+                allPagesBtn: 'هەمی لاپەڕە',
+                stepPagesBtn: 'لاپەڕە ب لاپەڕە',
+                menuListBtn: 'لیستا مینیوێ',
+                ordersBtn: 'داخوازیکری',
+                ordersModalTitle: 'داخوازیکری',
+                menuListModalTitle: 'لیستا مینیوێ',
+                emptyOrders: 'چ داخوازیکری نەهاتینە هەلبژارتن.',
+                totalLabel: 'کۆما گشتی',
+                clearBtn: 'پاقژکرنا لیستێ',
+                closeBtn: 'گرتن',
+                addBtn: 'زێدەکرن',
+                jumpBtn: 'دیتن',
+                currency: 'د.ع',
+                pagePrefix: 'لاپەڕێ',
+                ofPrefix: 'ژ',
+                prevPage: 'لاپەڕێ بەرێ',
+                nextPage: 'لاپەڕێ پاشتر',
+                footerTagline: 'مینیوا فەرمی یا کافێیێ • هەمی بهایێن ب دیناران'
+            },
+            en: {
+                dir: 'ltr',
+                subtitle: 'Official Menu — Coffee, Tea, Iced Coffee, Shakes & Desserts',
+                pagesBadge: '10 Pages',
+                allPagesBtn: 'All Pages',
+                stepPagesBtn: 'Page by Page',
+                menuListBtn: 'Menu List',
+                ordersBtn: 'Orders',
+                ordersModalTitle: 'Selected Orders',
+                menuListModalTitle: 'Full Menu Index',
+                emptyOrders: 'No items selected yet.',
+                totalLabel: 'Total',
+                clearBtn: 'Clear List',
+                closeBtn: 'Close',
+                addBtn: 'Add',
+                jumpBtn: 'View',
+                currency: 'IQD',
+                pagePrefix: 'Page',
+                ofPrefix: 'of',
+                prevPage: 'Previous',
+                nextPage: 'Next',
+                footerTagline: '21 café Official Menu • All prices in IQD'
+            },
+            ar: {
+                dir: 'rtl',
+                subtitle: 'قائمة ٢١ كافيه — قهوة، شاي، آيس كوفي، ميلك شيك وحلويات',
+                pagesBadge: '١٠ صفحات',
+                allPagesBtn: 'كل الصفحات',
+                stepPagesBtn: 'صفحة بصفحة',
+                menuListBtn: 'قائمة المنيو',
+                ordersBtn: 'الطلبات',
+                ordersModalTitle: 'الطلبات المحددة',
+                menuListModalTitle: 'فهرس القائمة الكامل',
+                emptyOrders: 'لم يتم اختيار أي طلبات بعد.',
+                totalLabel: 'المجموع الكلي',
+                clearBtn: 'مسح القائمة',
+                closeBtn: 'إغلاق',
+                addBtn: 'إضافة',
+                jumpBtn: 'عرض',
+                currency: 'د.ع',
+                pagePrefix: 'صفحة',
+                ofPrefix: 'من',
+                prevPage: 'السابق',
+                nextPage: 'التالي',
+                footerTagline: 'قائمة ٢١ كافيه الرسمية • جميع الأسعار بالدينار'
+            }
+        };
+
+        // =====================================================================
+        // CATEGORY BANNER ICONS (White line icons inside #6E4730 banner)
+        // =====================================================================
+        const CATEGORY_ICONS = {
+            coffee: `<svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 17H32V28C32 33.5 27.5 38 22 38C16.5 38 12 33.5 12 28V17Z"/>
+                <path d="M32 20H36C38.5 20 40.5 22 40.5 24.5C40.5 27 38.5 29 36 29H32"/>
+                <path d="M16 12C16 10 17.5 9 17.5 7M22 12C22 10 23.5 9 23.5 7M28 12C28 10 29.5 9 29.5 7"/>
+            </svg>`,
+            teaCoffee: `<svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 13H32L30 22C29.5 24.5 31 27.5 31 30.5C31 34.6 27.9 38 24 38C20.1 38 17 34.6 17 30.5C17 27.5 18.5 24.5 18 22L16 13Z"/>
+                <path d="M12 38H36"/>
+            </svg>`,
+            icedCoffee: `<svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 15H34L31 40H17L14 15Z"/>
+                <path d="M12 15H36M28 7L24 24"/>
+            </svg>`,
+            shake: `<svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 21H33L30 40H18L15 21Z"/>
+                <path d="M15 21C15 15 19 11 24 11C29 11 33 15 33 21M29 6L25 14"/>
+            </svg>`,
+            crepe: `<svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 10L39 36H9L24 10Z"/>
+                <path d="M16 25C20 23 28 27 32 25M13 31C19 29 29 33 35 31"/>
+            </svg>`,
+            cake: `<svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="11" y="20" width="26" height="18" rx="4"/>
+                <path d="M11 25C14 28 17 28 20 25C23 28 25 28 28 25C31 28 34 28 37 25"/>
+                <circle cx="24" cy="14" r="3.5" fill="currentColor"/>
+            </svg>`,
+            pancake: `<svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="18" width="30" height="20" rx="4"/>
+                <path d="M9 18L13 11H35L39 18"/>
+                <path d="M15 25C20 28 28 28 33 25"/>
+            </svg>`,
+            juice: `<svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 16H33L31 40H17L15 16Z"/>
+                <circle cx="33" cy="15" r="5.5"/>
+                <path d="M29 7L24 23"/>
+            </svg>`,
+            mojito: `<svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 15H33L30 40H18L15 15Z"/>
+                <path d="M24 15C24 10 28 7 32 8C31 12 28 15 24 15ZM24 15C24 11 20 8 16 9C17 13 20 15 24 15Z"/>
+                <path d="M20 7L22 25"/>
+            </svg>`,
+            nuts: `<svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 28H39C39 34.5 33.6 39 27 39H21C14.4 39 9 34.5 9 28Z"/>
+                <ellipse cx="18" cy="21" rx="3.2" ry="4.8" transform="rotate(-20 18 21)"/>
+                <ellipse cx="25" cy="19" rx="3.2" ry="4.8"/>
+                <ellipse cx="32" cy="21" rx="3.2" ry="4.8" transform="rotate(20 32 21)"/>
+            </svg>`
+        };
+
+        // =====================================================================
+        // ALL 10 PAGES & EXACT ITEMS FROM PDF (4 Languages)
+        // =====================================================================
+        const MENU_PAGES = [
+            {
+                id: 'page-1',
+                page: 1,
+                iconKey: 'coffee',
+                frameClass: 'frame-arch',
+                titles: { ckb: 'کۆفی', kmr: 'قاوە', en: 'Coffee', ar: 'كوفي' },
+                items: [
+                    { id: 'p1-1', art: 'double_espresso', price: 3000, names: { ckb: 'دبل اسبريسو', kmr: 'دبل اسبريسو', en: 'Double Espresso', ar: 'دبل اسبريسو' } },
+                    { id: 'p1-2', art: 'cortado', price: 3000, names: { ckb: 'cortado coffee', kmr: 'cortado coffee', en: 'Cortado Coffee', ar: 'كورتادو كوفي' } },
+                    { id: 'p1-3', art: 'affogato', price: 3000, names: { ckb: 'affogato coffee', kmr: 'affogato coffee', en: 'Affogato Coffee', ar: 'افوقاتو كوفي' } },
+                    { id: 'p1-5', art: 'espresso', price: 2000, names: { ckb: 'اسبريسو', kmr: 'اسبريسو', en: 'Espresso', ar: 'اسبريسو' } },
+                    { id: 'p1-6', art: 'mocha', price: 3000, names: { ckb: 'موكا', kmr: 'موكا', en: 'Mocha', ar: 'موكا' } },
+                    { id: 'p1-7', art: 'americano', price: 3000, names: { ckb: 'امريكانو', kmr: 'امريكانو', en: 'Americano', ar: 'أمريكانو' } },
+                    { id: 'p1-8', art: 'pistachio_coffee', price: 3000, names: { ckb: 'فستق', kmr: 'فستق', en: 'Pistachio Coffee', ar: 'فستق' } },
+                    { id: 'p1-9', art: 'latte', price: 3000, names: { ckb: 'لاتی', kmr: 'لاتی', en: 'Latte', ar: 'لاتيه' } },
+                    { id: 'p1-10', art: 'vanilla_coffee', price: 3000, names: { ckb: 'vanilla', kmr: 'vanilla', en: 'Vanilla Coffee', ar: 'فانيلا' } },
+                    { id: 'p1-11', art: 'spanish_latte', price: 3000, names: { ckb: 'spanish latte', kmr: 'spanish latte', en: 'Spanish Latte', ar: 'سبانش لاتيه' } }
+                ]
+            },
+            {
+                id: 'page-2',
+                page: 2,
+                iconKey: 'teaCoffee',
+                frameClass: 'frame-pill',
+                titles: { ckb: 'قاوە و چا', kmr: 'قاوە و چای', en: 'Tea & Traditional Coffee', ar: 'قهوة وشاي' },
+                items: [
+                    { id: 'p2-1', art: 'choco_coffee', price: 1500, names: { ckb: 'قه هوه جوكليتلى', kmr: 'قەهوە چوکلێتلی', en: 'Chocolate Coffee', ar: 'قهوة جوكليتلي' } },
+                    { id: 'p2-2', art: 'nescafe_mug', price: 1000, names: { ckb: 'NESCAFÉ / نسكافي', kmr: 'NESCAFÉ / نسکافی', en: 'NESCAFÉ', ar: 'نسكافيه' } },
+                    { id: 'p2-3', art: 'jazwa_coffee', price: 1500, names: { ckb: 'قهوه جه زوه', kmr: 'قەهوە جەزوە', en: 'Jazwa Coffee', ar: 'قهوة جذوة' } },
+                    { id: 'p2-4', art: 'qazwan_coffee', price: 1500, names: { ckb: 'قهوه که زان', kmr: 'قەهوە قەزوان', en: 'Qazwan Coffee', ar: 'قهوة قزوان' } },
+                    { id: 'p2-5', art: 'turkish_coffee', price: 1500, names: { ckb: 'قهوه ساده ترکی', kmr: 'قەهوە سادە تورکی', en: 'Plain Turkish Coffee', ar: 'قهوة سادة تركي' } },
+                    { id: 'p2-6', art: 'pistachio_rim_cup', price: 1500, names: { ckb: 'قهوه فستق', kmr: 'قەهوە فستق', en: 'Pistachio Coffee', ar: 'قهوة فستق' } },
+                    { id: 'p2-7', art: 'mashir_drink', price: 1000, names: { ckb: 'شير', kmr: 'شیر', en: 'milk', ar: 'شير' } },
+                    { id: 'p2-9', art: 'turkish_tea', price: 500, names: { ckb: 'چا', kmr: 'چای', en: 'Tea', ar: 'شاي' } }
+                ]
+            },
+            {
+                id: 'page-3',
+                page: 3,
+                iconKey: 'icedCoffee',
+                frameClass: 'frame-glass',
+                titles: { ckb: 'ئایس کۆفی', kmr: 'ئایس کۆفی', en: 'Ice Coffee', ar: 'آيس كوفي' },
+                items: [
+                    { id: 'p3-2', art: 'ice_americano', price: 2500, names: { ckb: 'ايس امريكانو', kmr: 'ئایس ئەمریکانۆ', en: 'Ice Americano', ar: 'آيس أمريكانو' } },
+                    { id: 'p3-3', art: 'ice_latte', price: 3000, names: { ckb: 'ایس لاتی', kmr: 'ئایس لاتی', en: 'Ice Latte', ar: 'آيس لاتيه' } },
+                    { id: 'p3-4', art: 'ice_cappuccino', price: 3000, names: { ckb: 'ایس که په چینو', kmr: 'ئایس کەپەچینو', en: 'Ice Cappuccino', ar: 'آيس كابتشينو' } },
+                    { id: 'p3-5', art: 'ice_mocha', price: 3000, names: { ckb: 'ايس موكا', kmr: 'ئایس مۆکا', en: 'Ice Mocha', ar: 'آيس موكا' } },
+                    { id: 'p3-6', art: 'ice_caramel', price: 3000, names: { ckb: 'ايس كرميل لاتى', kmr: 'ئایس کرمیل لاتی', en: 'Ice Caramel Latte', ar: 'آيس كراميل لاتيه' } },
+                    { id: 'p3-7', art: 'ice_spanish', price: 3000, names: { ckb: 'ایس سپانش لاتی', kmr: 'ئایس سپانش لاتی', en: 'Ice Spanish Latte', ar: 'آيس سبانش لاتيه' } },
+                    { id: 'p3-8', art: 'ice_blue_latte', price: 3500, names: { ckb: 'ايس بلو لاتي', kmr: 'ئایس بلو لاتی', en: 'Ice Blue Latte', ar: 'آيس بلو لاتيه' } },
+                    { id: 'p3-9', art: 'ice_cappuccino_special', price: 3500, names: { ckb: 'ایس که په چینو (سپیەڵ)', kmr: 'ئایس کەپەچینو (سپێشەڵ)', en: 'Ice Cappuccino Special', ar: 'آيس كابتشينو سبيشال' } },
+                    { id: 'p3-10', art: 'ice_nutella', price: 3500, names: { ckb: 'ايس نوتيلا لات', kmr: 'ئایس نوتیلا لات', en: 'Ice Nutella Latte', ar: 'آيس نوتيلا لاتيه' } },
+                    { id: 'p3-11', art: 'ice_lotus', price: 3500, names: { ckb: 'لوتس ايس لاتي', kmr: 'لوتس ئایس لاتی', en: 'Lotus Ice Latte', ar: 'لوتس آيس لاتيه' } },
+                    { id: 'p3-12', art: 'ice_pistachio', price: 3500, names: { ckb: 'فستق ايس لاتي', kmr: 'فستق ئایس لاتی', en: 'Pistachio Ice Latte', ar: 'فستق آيس لاتيه' } }
+                ]
+            },
+            {
+                id: 'page-4',
+                page: 4,
+                iconKey: 'shake',
+                frameClass: 'frame-arch',
+                titles: { ckb: 'شەیک', kmr: 'شەیک', en: 'Shakes', ar: 'شيك' },
+                items: [
+                    { id: 'p4-1', art: 'shake_lotus', price: 3000, names: { ckb: 'شيك لوتس lots', kmr: 'شیک لوتس lots', en: 'Lotus Shake', ar: 'شيك لوتس' } },
+                    { id: 'p4-2', art: 'shake_strawberry', price: 3000, names: { ckb: 'شيك فراوله strawberry', kmr: 'شیک فراولە strawberry', en: 'Strawberry Shake', ar: 'شيك فراولة' } },
+                    { id: 'p4-3', art: 'shake_oreo', price: 3000, names: { ckb: 'شيك توريرو orero', kmr: 'شیک ئۆریۆ orero', en: 'Oreo Shake', ar: 'شيك أوريو' } },
+                    { id: 'p4-4', art: 'shake_nutella', price: 3000, names: { ckb: 'شیک نوتيلا nutella', kmr: 'شیک نوتیلا nutella', en: 'Nutella Shake', ar: 'شيك نوتيلا' } },
+                    { id: 'p4-5', art: 'shake_pistachio', price: 3000, names: { ckb: 'شیک فستق pistachio', kmr: 'شیک فستق pistachio', en: 'Pistachio Shake', ar: 'شيك فستق' } },
+                    { id: 'p4-6', art: 'shake_kinder', price: 3000, names: { ckb: 'شيك كينده ر kinder', kmr: 'شیک کیندەر kinder', en: 'Kinder Shake', ar: 'شيك كيندر' } },
+                    { id: 'p4-7', art: 'shake_vanilla', price: 3000, names: { ckb: 'شيك فانيلا vanilla', kmr: 'شیک فانیلا vanilla', en: 'Vanilla Shake', ar: 'شيك فانيلا' } },
+                    { id: 'p4-8', art: 'shake_snickers', price: 3000, names: { ckb: 'شيك سنيسكرس snickers', kmr: 'شیک سنیکەرز snickers', en: 'Snickers Shake', ar: 'شيك سنيكرز' } }
+                ]
+            },
+            {
+                id: 'page-5',
+                page: 5,
+                iconKey: 'crepe',
+                frameClass: 'frame-plate',
+                titles: { ckb: 'کرێپ', kmr: 'کرێپ', en: 'Crepes', ar: 'كريب' },
+                items: [
+                    { id: 'p5-1', art: 'crepe_oreo', price: 3000, names: { ckb: 'کرێب ئۆریۆ', kmr: 'کرێب ئۆریۆ', en: 'Oreo Crepe', ar: 'كريب أوريو' } },
+                    { id: 'p5-2', art: 'crepe_nutella', price: 3000, names: { ckb: 'کرێب نوتيلا', kmr: 'کرێب نوتیلا', en: 'Nutella Crepe', ar: 'كريب نوتيلا' } },
+                    { id: 'p5-3', art: 'crepe_lotus', price: 3000, names: { ckb: 'کرێب لوتس', kmr: 'کرێب لوتس', en: 'Lotus Crepe', ar: 'كريب لوتس' } },
+                    { id: 'p5-4', art: 'crepe_kinder', price: 3000, names: { ckb: 'کرێب کینده ر', kmr: 'کرێب کیندەر', en: 'Kinder Crepe', ar: 'كريب كيندر' } },
+                    { id: 'p5-5', art: 'crepe_pistachio', price: 4000, names: { ckb: 'کرێب فستق', kmr: 'کرێب فستق', en: 'Pistachio Crepe', ar: 'كريب فستق' } },
+                    { id: 'p5-6', art: 'crepe_dubai', price: 4000, names: { ckb: 'کرێب شوکلات دبی', kmr: 'کرێب شۆکلاتا دوبەی', en: 'Dubai Chocolate Crepe', ar: 'كريب شوكولاتة دبي' } },
+                    { id: 'p5-7', art: 'crepe_brownie', price: 4000, names: { ckb: 'کرێب براون', kmr: 'کرێب براونی', en: 'Brownie Crepe', ar: 'كريب براوني' } },
+                    { id: 'p5-8', art: 'crepe_snickers', price: 4000, names: { ckb: 'کرێب سنیسکرس', kmr: 'کرێب سنیکەرز', en: 'Snickers Crepe', ar: 'كريب سنيكرز' } }
+                ]
+            },
+            {
+                id: 'page-6',
+                page: 6,
+                iconKey: 'cake',
+                frameClass: 'frame-arch',
+                titles: { ckb: 'کێک', kmr: 'کێک', en: 'Cakes', ar: 'كيك' },
+                items: [
+                    { id: 'p6-1', art: 'cake_chocolate', price: 2000, names: { ckb: 'کێک چوکلیت', kmr: 'کێکا چوکلێتێ', en: 'Chocolate Cake', ar: 'كيك شوكولاتة' } },
+                    { id: 'p6-2', art: 'cake_oreo', price: 2000, names: { ckb: 'کێک ئۆریۆ', kmr: 'کێکا ئۆریۆ', en: 'Oreo Cake', ar: 'كيك أوريو' } },
+                    { id: 'p6-3', art: 'cake_milk', price: 2000, names: { ckb: 'کێک شیر', kmr: 'کێکا شیری', en: 'Milk Cake', ar: 'كيك حليب' } },
+                    { id: 'p6-4', art: 'cake_lotus', price: 2000, names: { ckb: 'کێک لوتوس', kmr: 'کێکا لوتوسێ', en: 'Lotus Cake', ar: 'كيك لوتس' } }
+                ]
+            },
+            {
+                id: 'page-7',
+                page: 7,
+                iconKey: 'pancake',
+                frameClass: 'frame-box',
+                titles: { ckb: 'پانکێک', kmr: 'پانکێک', en: 'Pancakes', ar: 'بانكيك' },
+                items: [
+                    { id: 'p7-1', art: 'pancake_lotus', price: 4000, names: { ckb: 'پانکێک بوکس لوتس', kmr: 'پانکێک بۆکسا لوتسێ', en: 'Lotus Pancake Box', ar: 'بوكس بانكيك لوتس' } },
+                    { id: 'p7-2', art: 'pancake_nutella', price: 4000, names: { ckb: 'پانکێک بوکس نوتيلا', kmr: 'پانکێک بۆکسا نوتیلایێ', en: 'Nutella Pancake Box', ar: 'بوكس بانكيك نوتيلا' } },
+                    { id: 'p7-3', art: 'pancake_pistachio', price: 4000, names: { ckb: 'پانکێک بوکس فستق', kmr: 'پانکێک بۆکسا فستقێ', en: 'Pistachio Pancake Box', ar: 'بوكس بانكيك فستق' } },
+                    { id: 'p7-4', art: 'pancake_dubai', price: 4000, names: { ckb: 'پانکێک شوکلات دبی', kmr: 'پانکێک شۆکلاتا دوبەی', en: 'Dubai Chocolate Pancake', ar: 'بانكيك شوكولاتة دبي' } }
+                ]
+            },
+            {
+                id: 'page-8',
+                page: 8,
+                iconKey: 'juice',
+                frameClass: 'frame-glass',
+                titles: { ckb: 'شەربەتی سروشتی', kmr: 'شەربەتا سروشتی', en: 'Fresh Juices', ar: 'عصائر طبيعية' },
+                items: [
+                    { id: 'p8-1', art: 'juice_orange', price: 2500, names: { ckb: 'پرته قال', kmr: 'پرتەقال', en: 'Orange Juice', ar: 'برتقال' } },
+                    { id: 'p8-2', art: 'juice_banana', price: 2500, names: { ckb: 'موز', kmr: 'مۆز', en: 'Banana Juice', ar: 'موز' } },
+                    { id: 'p8-3', art: 'juice_cocktail', price: 2500, names: { ckb: 'كوكتيل', kmr: 'کوکتێل', en: 'Cocktail Juice', ar: 'كوكتيل' } },
+                    { id: 'p8-4', art: 'juice_lemon', price: 2500, names: { ckb: 'ليمون', kmr: 'لیمۆن', en: 'Lemon Juice', ar: 'ليمون' } },
+                    { id: 'p8-5', art: 'juice_pomegranate', price: 2500, names: { ckb: 'هنار', kmr: 'هەنار', en: 'Pomegranate Juice', ar: 'رمان' } },
+                    { id: 'p8-6', art: 'juice_mexican', price: 2500, names: { ckb: 'مکسیکی', kmr: 'مەکسیکی', en: 'Mexican Juice', ar: 'مكسيكي' } }
+                ]
+            },
+            {
+                id: 'page-9',
+                page: 9,
+                iconKey: 'mojito',
+                frameClass: 'frame-glass',
+                titles: { ckb: 'مۆهیتۆ', kmr: 'مۆهیتۆ', en: 'Mojitos', ar: 'موهيتو' },
+                items: [
+                    { id: 'p9-1', art: 'mojito_watermelon', price: 3000, names: { ckb: 'موهيتو شتی watermelon', kmr: 'مۆهیتۆ شوتی watermelon', en: 'Watermelon Mojito', ar: 'موهيتو بطيخ' } },
+                    { id: 'p9-2', art: 'mojito_blue', price: 3000, names: { ckb: 'موهيتو blue curacao', kmr: 'مۆهیتۆ blue curacao', en: 'Blue Curacao Mojito', ar: 'موهيتو بلو كوراساو' } },
+                    { id: 'p9-3', art: 'mojito_mint', price: 3000, names: { ckb: 'موهيتو نعناع mint', kmr: 'مۆهیتۆ نەعنا mint', en: 'Mint Mojito', ar: 'موهيتو نعناع' } },
+                    { id: 'p9-4', art: 'mojito_pomegranate', price: 3000, names: { ckb: 'موهيتو هنار Pomegranate', kmr: 'مۆهیتۆ هەنار Pomegranate', en: 'Pomegranate Mojito', ar: 'موهيتو رمان' } },
+                    { id: 'p9-5', art: 'mojito_mango', price: 3000, names: { ckb: 'موهيتو مانگو mango', kmr: 'مۆهیتۆ مانگۆ mango', en: 'Mango Mojito', ar: 'موهيتو مانجو' } },
+                    { id: 'p9-6', art: 'mojito_strawberry', price: 3000, names: { ckb: 'موهيتو فراوله strawberry', kmr: 'مۆهیتۆ فراولە strawberry', en: 'Strawberry Mojito', ar: 'موهيتو فراولة' } },
+                    { id: 'p9-7', art: 'mojito_orange', price: 3000, names: { ckb: 'موهيتو پرته قال orange', kmr: 'مۆهیتۆ پرتەقال orange', en: 'Orange Mojito', ar: 'موهيتو برتقال' } },
+                    { id: 'p9-8', art: 'mojito_blueberry', price: 3000, names: { ckb: 'موهيتو بلوبری blueberry', kmr: 'مۆهیتۆ بلوبێری blueberry', en: 'Blueberry Mojito', ar: 'موهيتو بلوبيري' } }
+                ]
+            },
+            {
+                id: 'page-10',
+                page: 10,
+                iconKey: 'nuts',
+                frameClass: 'frame-squircle',
+                titles: { ckb: 'چەرەزات', kmr: 'چەرەزات', en: 'Nuts', ar: 'مكسرات' },
+                items: [
+                    { id: 'p10-1', art: 'mixed_nuts_tray', price: 3000, names: { ckb: 'هەمەچەرەز', kmr: 'هەمەچەرەز', en: 'Mixed Nuts Tray', ar: 'مكسرات مشكلة' } }
+                ]
+            }
+        ];
+
+        // =====================================================================
+        // TAILORED SVG ARTWORK FOR EACH ITEM BY NAME / APPEARANCE
+        // =====================================================================
+        function getItemArtwork(artKey) {
+            const artMap = {
+                // Page 1: Coffee
+                espresso: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="99" rx="34" ry="7" fill="#DDD4C4"/>
+                    <path d="M36 44 H84 L79 90 C78 95 73 97 67 97 H53 C47 97 42 95 41 90 Z" fill="#FFFFFF" stroke="#D9CEBC" stroke-width="2"/>
+                    <path d="M83 52 H92 C98 52 101 56 101 62 C101 68 98 72 92 72 H81" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+                    <ellipse cx="60" cy="45" rx="22" ry="5.5" fill="#3C1E0E"/>
+                    <ellipse cx="60" cy="45" rx="18" ry="4" fill="#B6783F"/>
+                </svg>`,
+                double_espresso: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="100" rx="36" ry="7" fill="#DDD4C4"/>
+                    <path d="M34 38 H86 L80 92 C79 97 74 99 68 99 H52 C46 99 41 97 40 92 Z" fill="#FFFFFF" stroke="#D9CEBC" stroke-width="2"/>
+                    <path d="M85 48 H95 C101 48 104 53 104 60 C104 67 100 72 94 72 H83" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="60" cy="39" rx="24" ry="6" fill="#2B1409"/>
+                    <ellipse cx="60" cy="39" rx="20" ry="4.5" fill="#C48549"/>
+                </svg>`,
+                cortado: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="101" rx="30" ry="6" fill="#DDD4C4"/>
+                    <path d="M36 34 H84 L78 94 C77 98 73 100 68 100 H52 C47 100 43 98 42 94 Z" fill="#F8FAFC" fill-opacity="0.82" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M39 58 H81 L77 93 C76 96 72 98 67 98 H53 C48 98 44 96 43 93 Z" fill="#5A3018"/>
+                    <path d="M38 40 H82 L81 58 H39 Z" fill="#D8A36D"/>
+                    <ellipse cx="60" cy="40" rx="21" ry="4.5" fill="#F3D6B3"/>
+                </svg>`,
+                affogato: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <!-- Footed glass with dark espresso + chocolate swirl + big whipped cream swirl -->
+                    <ellipse cx="60" cy="103" rx="26" ry="5" fill="#D5CBB8"/>
+                    <path d="M46 94 H74 L77 101 H43 Z" fill="#E2E8F0"/>
+                    <rect x="56" y="79" width="8" height="16" fill="#CBD5E1"/>
+                    <path d="M32 45 H88 C85 68 76 80 60 80 C44 80 35 68 32 45 Z" fill="#F8FAFC" fill-opacity="0.82" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M35 55 H85 C82 70 74 78 60 78 C46 78 38 70 35 55 Z" fill="#3A1A0B"/>
+                    <path d="M37 58 Q48 70 60 58 T83 62" stroke="#6E3518" stroke-width="3.5" fill="none"/>
+                    <!-- Tall whipped cream cone with cocoa dust -->
+                    <path d="M35 45 C35 32 46 25 60 15 C74 25 85 32 85 45 Z" fill="#FFFDF9" stroke="#E5DEC9" stroke-width="1.5"/>
+                    <path d="M43 34 Q60 39 77 33" stroke="#E8DEC8" stroke-width="2.5" fill="none"/>
+                    <circle cx="55" cy="24" r="1.4" fill="#8C583A"/><circle cx="63" cy="22" r="1.4" fill="#8C583A"/><circle cx="60" cy="29" r="1.4" fill="#8C583A"/>
+                </svg>`,
+                cappuccino: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="100" rx="42" ry="8" fill="#E4DDD0" stroke="#D1C7B5" stroke-width="1.5"/>
+                    <path d="M32 44 C32 74 43 92 60 92 C77 92 88 74 88 44 Z" fill="#FFFFFF" stroke="#DDD3C2" stroke-width="2"/>
+                    <path d="M87 52 H96 C102 52 105 57 105 64 C105 71 101 75 94 75 H84" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M34 44 C34 32 86 32 86 44 Z" fill="#FFFDF9"/>
+                    <ellipse cx="60" cy="44" rx="26" ry="6.5" fill="#F2E4D1"/>
+                    <path d="M51 44 C56 40 64 40 69 44 C64 48 56 48 51 44 Z" fill="#A66B3E"/>
+                </svg>`,
+                mocha: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="101" rx="34" ry="7" fill="#DDD4C4"/>
+                    <path d="M35 42 H85 L79 94 C78 98 73 100 68 100 H52 C47 100 42 98 41 94 Z" fill="#5A3018"/>
+                    <path d="M84 52 H93 C99 52 103 57 103 64 C103 71 99 76 93 76 H81" fill="none" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M37 42 C37 28 49 20 60 16 C71 20 83 28 83 42 Z" fill="#FFFDF9"/>
+                    <path d="M46 34 Q60 41 74 33" stroke="#3E1C0A" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>`,
+                americano: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="101" rx="34" ry="7" fill="#DDD4C4"/>
+                    <path d="M35 38 H85 L79 93 C78 97 73 99 68 99 H52 C47 99 42 97 41 93 Z" fill="#FFFFFF" stroke="#DDD3C2" stroke-width="2"/>
+                    <path d="M84 48 H94 C100 48 104 53 104 60 C104 67 100 72 94 72 H82" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="60" cy="39" rx="23" ry="5.5" fill="#2A150B"/>
+                    <ellipse cx="60" cy="39" rx="18" ry="4" fill="#6D3C20" opacity="0.7"/>
+                </svg>`,
+                pistachio_coffee: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="100" rx="42" ry="8" fill="#E4DDD0"/>
+                    <path d="M32 43 C32 74 43 92 60 92 C77 92 88 74 88 43 Z" fill="#FFFFFF" stroke="#DDD3C2" stroke-width="2"/>
+                    <path d="M87 52 H96 C102 52 105 57 105 64 C105 71 101 75 94 75 H84" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="60" cy="43" rx="26" ry="6.5" fill="#9BB664"/>
+                    <circle cx="48" cy="42" r="2.2" fill="#5A7524"/><circle cx="62" cy="40" r="2" fill="#5A7524"/><circle cx="71" cy="44" r="2.3" fill="#5A7524"/>
+                </svg>`,
+                latte: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="100" rx="42" ry="8" fill="#E4DDD0"/>
+                    <path d="M32 43 C32 74 43 92 60 92 C77 92 88 74 88 43 Z" fill="#FFFFFF" stroke="#DDD3C2" stroke-width="2"/>
+                    <path d="M87 52 H96 C102 52 105 57 105 64 C105 71 101 75 94 75 H84" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="60" cy="43" rx="26" ry="6.5" fill="#B57B4C"/>
+                    <path d="M48 43 C54 38 66 38 72 43 C66 48 54 48 48 43 Z" fill="#FFFDF9"/>
+                </svg>`,
+                vanilla_coffee: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="101" rx="35" ry="7" fill="#DDD4C4"/>
+                    <path d="M34 39 H86 L80 94 C79 98 74 100 68 100 H52 C46 100 41 98 40 94 Z" fill="#F8EAD6" stroke="#E2D1B7" stroke-width="2"/>
+                    <path d="M85 49 H94 C100 49 104 54 104 61 C104 68 100 72 94 72 H82" fill="none" stroke="#F8EAD6" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="60" cy="40" rx="24" ry="5.5" fill="#E6C597"/>
+                    <path d="M47 40 Q60 36 73 40" stroke="#FFFDF9" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </svg>`,
+                spanish_latte: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="101" rx="31" ry="6" fill="#DDD4C4"/>
+                    <path d="M36 32 H84 L79 95 C78 99 73 101 68 101 H52 C47 101 42 99 41 95 Z" fill="#F8FAFC" fill-opacity="0.82" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M41 78 H79 L78 94 C77 97 73 99 68 99 H52 C47 99 43 97 42 94 Z" fill="#FFF5E2"/>
+                    <path d="M39 50 H81 L79 78 H41 Z" fill="#C28858"/>
+                    <path d="M38 38 H82 L81 50 H39 Z" fill="#6B3A1E"/>
+                </svg>`,
+
+                // Page 2: Tea & Traditional Coffee
+                choco_coffee: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="96" rx="45" ry="11" fill="#FFFFFF" stroke="#D6CEC2" stroke-width="2"/>
+                    <path d="M37 36 H76 L72 78 C71 84 65 88 56 88 C47 88 41 84 40 78 Z" fill="#FFFFFF" stroke="#DCD3C6" stroke-width="2"/>
+                    <path d="M75 44 H83 C89 44 92 49 92 56 C92 63 88 68 82 68 H73" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                    <ellipse cx="56" cy="37" rx="18" ry="5" fill="#4A2511"/>
+                    <rect x="24" y="79" width="21" height="13" rx="2" transform="rotate(-12 24 79)" fill="#522915"/>
+                    <rect x="38" y="85" width="21" height="13" rx="2" transform="rotate(8 38 85)" fill="#63331B"/>
+                </svg>`,
+                nescafe_mug: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="56" cy="102" rx="34" ry="7" fill="#DDD4C4"/>
+                    <rect x="26" y="30" width="58" height="68" rx="14" fill="#D91E18"/>
+                    <path d="M84 42 H96 C104 42 108 48 108 62 C108 76 102 82 94 82 H84" fill="none" stroke="#BA1510" stroke-width="8" stroke-linecap="round"/>
+                    <ellipse cx="55" cy="32" rx="27" ry="8" fill="#FFFFFF"/>
+                    <ellipse cx="55" cy="33" rx="23" ry="6" fill="#C68853"/>
+                    <text x="55" y="68" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8" transform="rotate(-90 55 66)">NESCAFÉ</text>
+                </svg>`,
+                jazwa_coffee: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="66" cy="102" rx="32" ry="6" fill="#DDD4C4"/>
+                    <path d="M46 42 H86 L92 92 C92 97 84 100 66 100 C48 100 40 97 40 92 Z" fill="#C87D4B" stroke="#9A582C" stroke-width="2"/>
+                    <path d="M44 54 H88" stroke="#F3D1B0" stroke-width="3"/>
+                    <path d="M44 45 L14 32" stroke="#5A331C" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="66" cy="42" rx="20" ry="5" fill="#3D1D0D"/>
+                </svg>`,
+                qazwan_coffee: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="96" rx="45" ry="11" fill="#FFFFFF" stroke="#D6CEC2" stroke-width="2"/>
+                    <path d="M36 36 H80 C80 68 72 86 58 86 C44 86 36 68 36 36 Z" fill="#FFFFFF" stroke="#DCD3C6" stroke-width="2"/>
+                    <circle cx="88" cy="54" r="9" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+                    <ellipse cx="58" cy="37" rx="20" ry="5.5" fill="#9E5B32"/>
+                    <ellipse cx="32" cy="89" rx="4.5" ry="3" fill="#4A2511"/><ellipse cx="42" cy="95" rx="4.5" ry="3" fill="#5C3018"/>
+                    <ellipse cx="54" cy="97" rx="4.5" ry="3" fill="#4A2511"/><ellipse cx="68" cy="96" rx="4.5" ry="3" fill="#5C3018"/>
+                    <ellipse cx="80" cy="91" rx="4.5" ry="3" fill="#4A2511"/>
+                </svg>`,
+                turkish_coffee: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="96" rx="45" ry="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M36 34 H80 L75 82 C74 86 68 88 58 88 C48 88 42 86 41 82 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M79 44 H88 C94 44 97 49 97 56 C97 63 93 68 87 68 H77" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M38 45 H78" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="3 2"/>
+                    <circle cx="50" cy="62" r="4.5" fill="#DC2626"/><circle cx="66" cy="62" r="4.5" fill="#2563EB"/><circle cx="58" cy="72" r="3.8" fill="#16A34A"/>
+                    <ellipse cx="58" cy="35" rx="20" ry="5" fill="#4B2410"/>
+                </svg>`,
+                pistachio_rim_cup: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="60" cy="60" r="44" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="60" cy="60" r="32" fill="#D5CBB8"/>
+                    <circle cx="60" cy="60" r="33" fill="none" stroke="#6B8E23" stroke-width="8" stroke-dasharray="6 4"/>
+                    <circle cx="60" cy="60" r="33" fill="none" stroke="#A3C653" stroke-width="4.5" stroke-dasharray="3 6"/>
+                    <rect x="91" y="55" width="15" height="10" rx="5" fill="#FFFFFF"/>
+                </svg>`,
+                mashir_drink: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="102" rx="30" ry="6" fill="#DDD4C4"/>
+                    <path d="M36 34 H84 L79 95 C78 99 73 101 68 101 H52 C47 101 42 99 41 95 Z" fill="#FFFDF8" stroke="#E2D9CC" stroke-width="2"/>
+                    <path d="M38 46 H82 L79 94 C78 97 73 99 68 99 H52 C47 99 43 97 42 94 Z" fill="#F4E5C8"/>
+                    <ellipse cx="60" cy="35" rx="22" ry="5" fill="#FFFDF9"/>
+                </svg>`,
+                turkish_tea: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="98" rx="43" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M24 96 L36 92 M96 96 L84 92" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M42 28 H78 C74 44 72 52 76 66 C80 80 74 92 60 92 C46 92 40 80 44 66 C48 52 46 44 42 28 Z" fill="#F8FAFC" fill-opacity="0.7" stroke="#94A3B8" stroke-width="2"/>
+                    <path d="M44 38 H76 C73 48 72 54 75 66 C78 78 73 89 60 89 C47 89 42 78 45 66 C48 54 47 48 44 38 Z" fill="#991B1B"/>
+                    <line x1="74" y1="16" x2="58" y2="84" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                </svg>`,
+
+                // Page 3: Ice Coffee
+                ice_coffee: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 26 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 36 H82 L77 100 H43 Z" fill="#2B1409"/>
+                    <rect x="46" y="42" width="13" height="13" rx="3" transform="rotate(14 46 42)" fill="#FFFFFF" fill-opacity="0.35"/>
+                    <rect x="64" y="52" width="12" height="12" rx="3" transform="rotate(-12 64 52)" fill="#FFFFFF" fill-opacity="0.35"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#4A2E1B" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_americano: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 26 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 36 H82 L77 100 H43 Z" fill="#1F0E06"/>
+                    <rect x="47" y="45" width="12" height="12" rx="2.5" fill="#FFFFFF" fill-opacity="0.28"/>
+                    <rect x="62" y="42" width="12" height="12" rx="2.5" fill="#FFFFFF" fill-opacity="0.28"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#3B1E10" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_latte: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 26 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 38 H82 L77 100 H43 Z" fill="#EAD7C1"/>
+                    <path d="M39 42 Q55 62 62 45 T81 52 L79 75 Q60 65 41 72 Z" fill="#7D4927"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#6E4730" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_cappuccino: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 28 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M39 48 H81 L77 100 H43 Z" fill="#8C5430"/>
+                    <path d="M37 32 H83 L81 49 H39 Z" fill="#FFFDF9"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#6E4730" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_mocha: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 26 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 38 H82 L77 100 H43 Z" fill="#5A2E17"/>
+                    <path d="M40 40 L48 80 M58 38 L66 85 M74 42 L70 78" stroke="#2D1306" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#3E1C0A" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_caramel: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 26 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 38 H82 L77 100 H43 Z" fill="#D59B62"/>
+                    <path d="M40 42 Q52 66 60 44 T80 56" stroke="#B45309" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_spanish: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 26 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M41 78 H79 L77 100 H43 Z" fill="#FFF7E6"/>
+                    <path d="M38 38 H82 L79 78 H41 Z" fill="#A66B3E"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#6E4730" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_blue_latte: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 26 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 38 H82 L77 100 H43 Z" fill="#38BDF8"/>
+                    <path d="M39 46 Q58 64 80 50 L78 82 Q56 70 41 85 Z" fill="#E0F2FE"/>
+                    <rect x="46" y="40" width="12" height="12" rx="2.5" fill="#FFFFFF" fill-opacity="0.5"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#0369A1" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_cappuccino_special: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 28 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M39 48 H81 L77 100 H43 Z" fill="#7C472A"/>
+                    <path d="M37 32 C37 22 49 16 60 13 C71 16 83 22 83 32 H81 L79 49 H41 L39 32 Z" fill="#FFFDF9"/>
+                    <line x1="72" y1="10" x2="58" y2="85" stroke="#6E4730" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_nutella: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 26 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 38 H82 L77 100 H43 Z" fill="#7C472A"/>
+                    <path d="M38 38 H82 L80 52 Q68 62 60 50 T39 54 Z" fill="#3B1B0C"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#3B1B0C" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_lotus: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 26 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 38 H82 L77 100 H43 Z" fill="#C9884E"/>
+                    <rect x="52" y="20" width="17" height="22" rx="3" transform="rotate(14 52 20)" fill="#B56528" stroke="#8C4815" stroke-width="1.5"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#6E4730" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                ice_pistachio: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 26 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 38 H82 L77 100 H43 Z" fill="#A5C36B"/>
+                    <path d="M39 52 Q58 68 80 54 L78 82 Q56 72 41 85 Z" fill="#EFECE6"/>
+                    <line x1="72" y1="12" x2="58" y2="85" stroke="#4D6B1D" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+
+                // Page 4: Shakes
+                shake_lotus: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M38 42 H82 L75 102 H45 Z" fill="#C9874C"/>
+                    <path d="M36 42 C36 26 48 18 60 14 C72 18 84 26 84 42 Z" fill="#FFFDF9"/>
+                    <rect x="64" y="14" width="16" height="22" rx="3" transform="rotate(18 64 14)" fill="#B45E22"/>
+                    <line x1="46" y1="10" x2="54" y2="42" stroke="#8C4815" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                shake_strawberry: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M38 42 H82 L75 102 H45 Z" fill="#F472B6"/>
+                    <path d="M36 42 C36 26 48 18 60 14 C72 18 84 26 84 42 Z" fill="#FFFDF9"/>
+                    <path d="M68 20 C74 20 78 26 73 33 C68 38 63 33 63 26 C63 22 65 20 68 20 Z" fill="#E11D48"/>
+                    <line x1="46" y1="10" x2="54" y2="42" stroke="#BE185D" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                shake_oreo: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M38 42 H82 L75 102 H45 Z" fill="#DCD6CE"/>
+                    <circle cx="52" cy="62" r="3" fill="#262626"/><circle cx="68" cy="76" r="3.5" fill="#262626"/><circle cx="56" cy="88" r="2.5" fill="#262626"/>
+                    <path d="M36 42 C36 26 48 18 60 14 C72 18 84 26 84 42 Z" fill="#FFFDF9"/>
+                    <circle cx="70" cy="24" r="9" fill="#262626" stroke="#525252" stroke-width="1.5"/>
+                    <line x1="46" y1="10" x2="54" y2="42" stroke="#262626" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                shake_nutella: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M38 42 H82 L75 102 H45 Z" fill="#6D3B22"/>
+                    <path d="M36 42 H84 L82 58 C80 64 76 62 76 54 C76 48 70 48 70 62 C70 68 65 68 65 56 C65 48 56 48 56 64 C56 70 50 70 50 56 C50 48 42 48 42 58 L38 56 Z" fill="#3B190A"/>
+                    <path d="M36 42 C36 26 48 18 60 14 C72 18 84 26 84 42 Z" fill="#FFFDF9"/>
+                    <line x1="44" y1="10" x2="52" y2="42" stroke="#4A2210" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>`,
+                shake_pistachio: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M38 42 H82 L75 102 H45 Z" fill="#9BB865"/>
+                    <path d="M36 42 C36 26 48 18 60 14 C72 18 84 26 84 42 Z" fill="#FFFDF9"/>
+                    <circle cx="56" cy="24" r="2.5" fill="#5D7A29"/><circle cx="64" cy="27" r="2.5" fill="#5D7A29"/><circle cx="60" cy="20" r="2" fill="#5D7A29"/>
+                    <line x1="46" y1="10" x2="54" y2="42" stroke="#4D6B1D" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                shake_kinder: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M38 42 H82 L75 102 H45 Z" fill="#B67B52"/>
+                    <path d="M36 42 C36 26 48 18 60 14 C72 18 84 26 84 42 Z" fill="#FFFDF9"/>
+                    <rect x="64" y="14" width="13" height="24" rx="2" transform="rotate(15 64 14)" fill="#DC2626"/>
+                    <rect x="64" y="14" width="13" height="10" rx="2" transform="rotate(15 64 14)" fill="#FFFFFF"/>
+                    <line x1="46" y1="10" x2="54" y2="42" stroke="#7C3F1D" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                shake_vanilla: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M38 42 H82 L75 102 H45 Z" fill="#F5E6C8"/>
+                    <path d="M36 42 C36 26 48 18 60 14 C72 18 84 26 84 42 Z" fill="#FFFDF9"/>
+                    <circle cx="60" cy="14" r="4" fill="#DC2626"/>
+                    <line x1="46" y1="10" x2="54" y2="42" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                shake_snickers: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M38 42 H82 L75 102 H45 Z" fill="#9E6338"/>
+                    <path d="M44 42 L48 98 M60 42 L60 98 M74 42 L70 98" stroke="#3B190A" stroke-width="3.5"/>
+                    <path d="M36 42 C36 26 48 18 60 14 C72 18 84 26 84 42 Z" fill="#FFFDF9"/>
+                    <rect x="34" y="14" width="12" height="26" rx="2" transform="rotate(-22 34 14)" fill="#6B2D14"/>
+                    <rect x="46" y="10" width="12" height="26" rx="2" transform="rotate(-12 46 10)" fill="#7C3518"/>
+                </svg>`,
+
+                // Page 5: Crepes
+                crepe_oreo: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="60" cy="62" r="45" fill="#EAE3D8" stroke="#D1C7B8" stroke-width="2"/>
+                    <path d="M60 22 L94 86 L26 86 Z" fill="#E8C38E" stroke="#C69658" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M46 46 H74 M38 60 H82 M32 74 H88" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M48 51 H72 M40 66 H80 M30 80 H90" stroke="#3B1B0C" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="52" cy="60" r="3" fill="#1C1917"/><circle cx="64" cy="62" r="3.5" fill="#1C1917"/><circle cx="44" cy="78" r="3.5" fill="#1C1917"/><circle cx="68" cy="78" r="3" fill="#1C1917"/>
+                </svg>`,
+                crepe_nutella: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M22 86 L62 28 L98 78 Z" fill="#E6BE86" stroke="#C49352" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M44 56 Q68 62 88 76 L58 88 Z" fill="#4A200D"/>
+                    <path d="M36 48 Q64 42 86 58 M30 62 Q62 56 92 72" stroke="#3A1708" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                </svg>`,
+                crepe_lotus: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="60" cy="62" r="45" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M34 34 H88 C86 68 68 88 34 88 Z" fill="#D99B4E" stroke="#B6772B" stroke-width="2"/>
+                    <circle cx="62" cy="62" r="13" fill="#FFFDF7"/>
+                    <rect x="38" y="38" width="21" height="34" rx="4" transform="rotate(28 38 38)" fill="#B45E22" stroke="#8C4312" stroke-width="1.5"/>
+                </svg>`,
+                crepe_kinder: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="60" cy="62" r="45" fill="#F3EFEA" stroke="#DDD5C7" stroke-width="2"/>
+                    <path d="M60 22 L94 86 L26 86 Z" fill="#E8C38E" stroke="#C69658" stroke-width="2"/>
+                    <path d="M44 52 H76 M36 66 H84 M30 80 H90" stroke="#854423" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M48 58 H72 M40 73 H80" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>`,
+                crepe_pistachio: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="60" cy="62" r="45" fill="#1E293B"/>
+                    <path d="M60 22 L94 86 L26 86 Z" fill="#E8C38E"/>
+                    <path d="M44 52 H76 M36 66 H84 M30 80 H90" stroke="#88AA44" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M48 58 H72 M40 73 H80" stroke="#4A2511" stroke-width="3" stroke-linecap="round"/>
+                </svg>`,
+                crepe_dubai: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="60" cy="62" r="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+                    <path d="M60 22 L94 86 L26 86 Z" fill="#D9A86C"/>
+                    <path d="M36 62 H84 L89 76 H31 Z" fill="#7D9E38"/>
+                    <path d="M42 46 L76 82 M60 36 L42 82 M52 44 L84 74" stroke="#3B190A" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                crepe_brownie: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="60" cy="62" r="45" fill="#1F2937"/>
+                    <path d="M32 42 L88 42 L76 88 L26 76 Z" fill="#5D331E" stroke="#3E1E0F" stroke-width="2"/>
+                    <circle cx="52" cy="52" r="12" fill="#FFFDF9"/>
+                    <circle cx="80" cy="76" r="5.5" fill="#7F1D1D"/><circle cx="88" cy="82" r="5.5" fill="#991B1B"/>
+                </svg>`,
+                crepe_snickers: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="60" cy="62" r="45" fill="#F3EFEA" stroke="#DDD5C7" stroke-width="2"/>
+                    <path d="M60 22 L94 86 L26 86 Z" fill="#E8C38E"/>
+                    <path d="M42 54 H78 M34 68 H86" stroke="#4A2210" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M46 60 H74 M38 75 H82" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="56" cy="64" r="2.3" fill="#FDE68A"/><circle cx="66" cy="72" r="2.3" fill="#FDE68A"/>
+                </svg>`,
+
+                // Page 6: Cakes
+                cake_chocolate: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="96" rx="44" ry="11" fill="#FFFFFF" stroke="#D8D2C7" stroke-width="2"/>
+                    <rect x="34" y="44" width="52" height="48" rx="6" fill="#3B1D11"/>
+                    <path d="M33 44 C33 36 87 36 87 44 V56 C87 62 82 62 82 54 C82 48 74 48 74 60 C74 66 68 66 68 54 C68 48 54 48 54 62 C54 68 47 68 47 54 C47 48 33 48 33 56 Z" fill="#240F07"/>
+                    <circle cx="60" cy="30" r="11" fill="#2F150B"/>
+                    <circle cx="57" cy="27" r="2" fill="#FACC15" opacity="0.85"/>
+                </svg>`,
+                cake_oreo: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="96" rx="44" ry="11" fill="#FFFFFF" stroke="#D8D2C7" stroke-width="2"/>
+                    <rect x="34" y="48" width="52" height="44" rx="6" fill="#F3E5AB"/>
+                    <path d="M34 54 Q52 64 60 52 T86 64 V86 H34 Z" fill="#3E1F12"/>
+                    <rect x="32" y="38" width="56" height="12" rx="6" fill="#E5E0DA" stroke="#CFC8BE" stroke-width="1.5"/>
+                    <circle cx="60" cy="28" r="12" fill="#262626" stroke="#404040" stroke-width="2"/>
+                    <circle cx="60" cy="28" r="7" fill="none" stroke="#525252" stroke-width="1" stroke-dasharray="2 2"/>
+                </svg>`,
+                cake_milk: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <!-- Milk Cake with creamy white glaze, chocolate curl & mini milk bottle on top -->
+                    <ellipse cx="60" cy="96" rx="44" ry="11" fill="#FFFFFF" stroke="#D8D2C7" stroke-width="2"/>
+                    <rect x="34" y="48" width="52" height="44" rx="6" fill="#F3D6A4"/>
+                    <path d="M32 46 C32 36 88 36 88 46 V55 C88 60 80 60 76 55 C70 50 64 60 58 55 C52 50 44 60 38 55 C34 52 32 55 32 46 Z" fill="#FFFDF8" stroke="#EFE6D5" stroke-width="1.5"/>
+                    <rect x="61" y="20" width="11" height="19" rx="3" fill="#FFFDF9" stroke="#E5DEC9" stroke-width="1.5"/>
+                    <rect x="63" y="16" width="7" height="4" rx="1" fill="#7C4A2D"/>
+                    <rect x="44" y="31" width="13" height="7" rx="3.5" transform="rotate(-15 44 31)" fill="#6E4730"/>
+                </svg>`,
+                cake_lotus: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="96" rx="44" ry="11" fill="#FFFFFF" stroke="#D8D2C7" stroke-width="2"/>
+                    <rect x="34" y="48" width="52" height="44" rx="6" fill="#C4783E"/>
+                    <rect x="32" y="38" width="56" height="12" rx="6" fill="#E8C6A0"/>
+                    <path d="M36 42 Q48 48 60 42 T84 42" stroke="#B45E22" stroke-width="3" fill="none"/>
+                    <rect x="46" y="18" width="28" height="20" rx="4" transform="rotate(-8 46 18)" fill="#B45E22" stroke="#8C4312" stroke-width="1.5"/>
+                </svg>`,
+
+                // Page 7: Pancake Boxes
+                pancake_lotus: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M22 48 H98 L92 94 H28 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M22 48 L30 30 H90 L98 48 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+                    <circle cx="42" cy="54" r="10" fill="#E5B57B"/><circle cx="60" cy="54" r="10" fill="#E5B57B"/><circle cx="78" cy="54" r="10" fill="#E5B57B"/>
+                    <path d="M34 52 Q60 62 86 52" stroke="#C26D2D" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <rect x="66" y="32" width="22" height="15" rx="3" transform="rotate(12 66 32)" fill="#B45E22" stroke="#8C4312" stroke-width="1.5"/>
+                </svg>`,
+                pancake_nutella: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M22 48 H98 L92 94 H28 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M22 48 L30 30 H90 L98 48 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+                    <circle cx="42" cy="54" r="10" fill="#E5B57B"/><circle cx="60" cy="54" r="10" fill="#E5B57B"/><circle cx="78" cy="54" r="10" fill="#E5B57B"/>
+                    <path d="M34 50 Q60 62 86 50" stroke="#4A200D" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <circle cx="50" cy="52" r="2.5" fill="#FDE68A"/><circle cx="70" cy="53" r="2.5" fill="#FDE68A"/>
+                </svg>`,
+                pancake_pistachio: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M22 48 H98 L92 94 H28 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M22 48 L30 30 H90 L98 48 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+                    <circle cx="42" cy="54" r="10" fill="#E5B57B"/><circle cx="60" cy="54" r="10" fill="#E5B57B"/><circle cx="78" cy="54" r="10" fill="#E5B57B"/>
+                    <path d="M34 52 Q60 62 86 52" stroke="#88AA44" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M38 50 L82 54" stroke="#FFFDF9" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`,
+                pancake_dubai: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M22 48 H98 L92 94 H28 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M22 48 L30 30 H90 L98 48 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+                    <circle cx="42" cy="54" r="10" fill="#E5B57B"/><circle cx="60" cy="54" r="10" fill="#E5B57B"/><circle cx="78" cy="54" r="10" fill="#E5B57B"/>
+                    <path d="M34 52 Q60 62 86 52" stroke="#4A200D" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M38 49 Q60 57 82 49" stroke="#9BB856" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </svg>`,
+
+                // Page 8: Fresh Juices
+                juice_orange: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="82" cy="32" r="13" fill="#F97316" stroke="#FDBA74" stroke-width="2.5"/>
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.65" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 42 H82 L77 100 H43 Z" fill="#FB923C"/>
+                    <line x1="56" y1="12" x2="62" y2="85" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                juice_banana: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.65" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 40 H82 L77 100 H43 Z" fill="#FEF08A"/>
+                    <path d="M72 24 C84 22 92 30 92 42 C84 38 78 32 72 24 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/>
+                    <line x1="56" y1="12" x2="62" y2="85" stroke="#CA8A04" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                juice_cocktail: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.65" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M41 78 H79 L77 100 H43 Z" fill="#E11D48"/>
+                    <path d="M39 58 H81 L79 78 H41 Z" fill="#F97316"/>
+                    <path d="M38 40 H82 L81 58 H39 Z" fill="#FACC15"/>
+                    <line x1="56" y1="12" x2="62" y2="85" stroke="#BE123C" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                juice_lemon: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="82" cy="32" r="13" fill="#FDE047" stroke="#EAB308" stroke-width="2"/>
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.65" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 42 H82 L77 100 H43 Z" fill="#FEF9C3"/>
+                    <line x1="56" y1="12" x2="62" y2="85" stroke="#65A30D" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                juice_pomegranate: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.65" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 42 H82 L77 100 H43 Z" fill="#BE123C"/>
+                    <circle cx="52" cy="48" r="2.5" fill="#FDA4AF"/><circle cx="64" cy="52" r="2.5" fill="#FDA4AF"/><circle cx="58" cy="44" r="2.5" fill="#FDA4AF"/>
+                    <line x1="56" y1="12" x2="62" y2="85" stroke="#881337" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                juice_mexican: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#F8FAFC" fill-opacity="0.65" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M38 40 H82 L77 100 H43 Z" fill="#F59E0B"/>
+                    <path d="M36 32 H84" stroke="#B91C1C" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="56" y1="12" x2="62" y2="85" stroke="#B91C1C" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+
+                // Page 9: Mojitos
+                mojito_watermelon: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#F43F5E"/>
+                    <circle cx="84" cy="34" r="11" fill="#FB7185"/>
+                    <path d="M58 32 C58 20 68 15 76 18 C74 26 66 32 58 32 Z" fill="#16A34A"/>
+                    <path d="M58 32 C58 22 48 16 40 20 C42 28 50 32 58 32 Z" fill="#22C55E"/>
+                    <line x1="46" y1="10" x2="54" y2="75" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                mojito_blue: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="82" cy="34" r="13" fill="#84CC16" stroke="#ECFCCB" stroke-width="2"/>
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#0284C7"/>
+                    <path d="M56 32 C56 20 66 15 74 18 C72 26 64 32 56 32 Z" fill="#16A34A"/>
+                    <path d="M56 32 C56 22 46 16 38 20 C40 28 48 32 56 32 Z" fill="#22C55E"/>
+                    <line x1="44" y1="10" x2="52" y2="75" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                mojito_mint: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="82" cy="34" r="13" fill="#65A30D" stroke="#ECFCCB" stroke-width="2"/>
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#DCFCE7"/>
+                    <ellipse cx="55" cy="64" rx="10" ry="6" transform="rotate(-25 55 64)" fill="#16A34A"/>
+                    <ellipse cx="66" cy="78" rx="10" ry="6" transform="rotate(20 66 78)" fill="#15803D"/>
+                    <path d="M56 32 C56 20 66 15 74 18 C72 26 64 32 56 32 Z" fill="#16A34A"/>
+                    <line x1="44" y1="10" x2="52" y2="75" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                mojito_pomegranate: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#9F1239"/>
+                    <circle cx="52" cy="54" r="2.5" fill="#FECDD3"/><circle cx="64" cy="60" r="2.5" fill="#FECDD3"/>
+                    <path d="M58 32 C58 20 68 15 76 18 C74 26 66 32 58 32 Z" fill="#16A34A"/>
+                    <path d="M58 32 C58 22 48 16 40 20 C42 28 50 32 58 32 Z" fill="#22C55E"/>
+                    <line x1="46" y1="10" x2="54" y2="75" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                mojito_mango: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#F59E0B"/>
+                    <path d="M58 32 C58 20 68 15 76 18 C74 26 66 32 58 32 Z" fill="#16A34A"/>
+                    <path d="M58 32 C58 22 48 16 40 20 C42 28 50 32 58 32 Z" fill="#22C55E"/>
+                    <line x1="46" y1="10" x2="54" y2="75" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                mojito_strawberry: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#E11D48"/>
+                    <path d="M58 32 C58 20 68 15 76 18 C74 26 66 32 58 32 Z" fill="#16A34A"/>
+                    <path d="M58 32 C58 22 48 16 40 20 C42 28 50 32 58 32 Z" fill="#22C55E"/>
+                    <line x1="46" y1="10" x2="54" y2="75" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                mojito_orange: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <circle cx="82" cy="34" r="13" fill="#F97316" stroke="#FFEDD5" stroke-width="2"/>
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#FB923C"/>
+                    <path d="M56 32 C56 20 66 15 74 18 C72 26 64 32 56 32 Z" fill="#16A34A"/>
+                    <line x1="44" y1="10" x2="52" y2="75" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                mojito_blueberry: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <path d="M36 32 H84 L78 102 H42 Z" fill="#4338CA"/>
+                    <circle cx="52" cy="54" r="4" fill="#1E1B4B"/><circle cx="66" cy="64" r="4" fill="#1E1B4B"/>
+                    <path d="M58 32 C58 20 68 15 76 18 C74 26 66 32 58 32 Z" fill="#16A34A"/>
+                    <line x1="46" y1="10" x2="54" y2="75" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+
+                // Page 10: Mixed Nuts Tray
+                mixed_nuts_tray: `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-xs">
+                    <ellipse cx="60" cy="70" rx="50" ry="25" fill="#6E3B20" stroke="#4A2511" stroke-width="3"/>
+                    <ellipse cx="60" cy="66" rx="45" ry="20" fill="#8C5230"/>
+                    <ellipse cx="37" cy="68" rx="13" ry="8.5" fill="#E5DEC9" stroke="#C7B9A5" stroke-width="1.5"/>
+                    <circle cx="34" cy="67" r="2.8" fill="#A3C653"/><circle cx="40" cy="69" r="2.8" fill="#A3C653"/><circle cx="37" cy="65" r="2.3" fill="#FDE68A"/>
+                    <ellipse cx="60" cy="56" rx="12.5" ry="7.5" fill="#E5DEC9" stroke="#C7B9A5" stroke-width="1.5"/>
+                    <circle cx="57" cy="55" r="2.8" fill="#B45309"/><circle cx="63" cy="57" r="2.8" fill="#92400E"/>
+                    <ellipse cx="83" cy="68" rx="13" ry="8.5" fill="#E5DEC9" stroke="#C7B9A5" stroke-width="1.5"/>
+                    <circle cx="80" cy="67" r="3" fill="#F97316"/><circle cx="86" cy="69" r="3" fill="#7F1D1D"/>
+                    <ellipse cx="60" cy="76" rx="13.5" ry="7.5" fill="#D97706" opacity="0.88"/>
+                </svg>`
+            };
+            return artMap[artKey] || artMap.espresso;
+        }
+
+        // =====================================================================
+        // APPLICATION STATE
+        // =====================================================================
+        let currentLang = 'ckb';
+        let viewMode = 'all'; // 'all' or 'step'
+        let currentPageIndex = 0;
+        let orders = {}; // { itemId: { item, page, qty } }
+
+        function formatNum(num) {
+            return Number(num).toLocaleString('en-US');
+        }
+
+        function getItemById(itemId) {
+            for (const page of MENU_PAGES) {
+                const found = page.items.find(it => it.id === itemId);
+                if (found) return { item: found, page };
+            }
+            return null;
+        }
+
+        // =====================================================================
+        // LANGUAGE & LAYOUT DIRECTION SWITCHING
+        // =====================================================================
+        function setLanguage(lang) {
+            if (!UI_TEXT[lang]) return;
+            currentLang = lang;
+            const ui = UI_TEXT[lang];
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = ui.dir;
+            document.body.dir = ui.dir;
+
+            // Highlight active language pill
+            document.querySelectorAll('.lang-pill').forEach(btn => {
+                if (btn.dataset.lang === lang) {
+                    btn.className = 'lang-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#6E4730] text-[#F6F4EF] shadow-2xs';
+                } else {
+                    btn.className = 'lang-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-[#6E4730] hover:bg-[#E2D9CC]/70';
+                }
+            });
+
+            // Update header, modal, and footer labels
+            document.getElementById('pageBadgeCount').textContent = ui.pagesBadge;
+            document.getElementById('cafeSubtitle').textContent = ui.subtitle;
+            document.getElementById('viewModeBtn').textContent = viewMode === 'all' ? ui.stepPagesBtn : ui.allPagesBtn;
+            document.getElementById('menuListBtnLabel').textContent = ui.menuListBtn;
+            document.getElementById('ordersBtnLabel').textContent = ui.ordersBtn;
+            document.getElementById('ordersModalTitle').textContent = ui.ordersModalTitle;
+            document.getElementById('menuListModalTitle').textContent = ui.menuListModalTitle;
+            document.getElementById('ordersTotalLabel').textContent = ui.totalLabel;
+            document.getElementById('clearOrdersBtn').textContent = ui.clearBtn;
+            document.getElementById('closeOrdersBtn').textContent = ui.closeBtn;
+            document.getElementById('closeMenuListBtn').textContent = ui.closeBtn;
+            document.getElementById('prevPageLabel').textContent = ui.prevPage;
+            document.getElementById('nextPageLabel').textContent = ui.nextPage;
+            document.getElementById('footerTagline').textContent = ui.footerTagline;
+
+            renderCategoryStrip();
+            renderMenuPages();
+            updateOrdersBadge();
+            if (isModalVisible('ordersModal')) renderOrdersModal();
+            if (isModalVisible('menuListModal')) renderMenuListModal();
+        }
+
+        // =====================================================================
+        // VIEW MODE ("all" vs "step" page by page)
+        // =====================================================================
+        function toggleViewMode() {
+            viewMode = viewMode === 'all' ? 'step' : 'all';
+            const ui = UI_TEXT[currentLang];
+            document.getElementById('viewModeBtn').textContent = viewMode === 'all' ? ui.stepPagesBtn : ui.allPagesBtn;
+            renderCategoryStrip();
+            renderMenuPages();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function stepPage(delta) {
+            const next = currentPageIndex + delta;
+            if (next >= 0 && next < MENU_PAGES.length) {
+                currentPageIndex = next;
+                renderCategoryStrip();
+                renderMenuPages();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function jumpToCategory(pageIndex) {
+            currentPageIndex = pageIndex;
+            if (viewMode === 'step') {
+                renderCategoryStrip();
+                renderMenuPages();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const target = document.getElementById(MENU_PAGES[pageIndex].id);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // =====================================================================
+        // RENDER CATEGORY STRIP & MENU PAGES
+        // =====================================================================
+        function renderCategoryStrip() {
+            const strip = document.getElementById('categoryStrip');
+            strip.innerHTML = MENU_PAGES.map((pg, idx) => {
+                const active = viewMode === 'step' && currentPageIndex === idx;
+                return `
+                    <button type="button" onclick="jumpToCategory(${idx})"
+                            class="shrink-0 px-3 py-1 rounded-full text-xs font-bold border transition ${
+                                active
+                                    ? 'bg-[#4A2E1B] text-[#F6F4EF] border-[#4A2E1B]'
+                                    : 'bg-[#EFECE4] hover:bg-[#E4DDD0] text-[#6E4730] border-[#E2D9CC]'
+                            }">
+                        ${pg.titles[currentLang]}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderMenuPages() {
+            const root = document.getElementById('menuPagesRoot');
+            const stepBar = document.getElementById('pageStepControls');
+            const ui = UI_TEXT[currentLang];
+
+            const pagesToRender = viewMode === 'step' ? [MENU_PAGES[currentPageIndex]] : MENU_PAGES;
+
+            if (viewMode === 'step') {
+                const pg = MENU_PAGES[currentPageIndex];
+                stepBar.classList.remove('hidden');
+                document.getElementById('currentPageIndicator').textContent =
+                    `${ui.pagePrefix} ${pg.page} ${ui.ofPrefix} ${MENU_PAGES.length}`;
+                document.getElementById('currentPageTitleSub').textContent = pg.titles[currentLang];
+                document.getElementById('prevPageBtn').disabled = currentPageIndex === 0;
+                document.getElementById('nextPageBtn').disabled = currentPageIndex === MENU_PAGES.length - 1;
+            } else {
+                stepBar.classList.add('hidden');
+            }
+
+            root.innerHTML = pagesToRender.map(pg => {
+                const isSingle = pg.items.length === 1;
+                const gridClasses = isSingle
+                    ? 'grid-cols-1 max-w-xs mx-auto'
+                    : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
+
+                return `
+                    <section id="${pg.id}" class="scroll-mt-32 space-y-5">
+                        <!-- PDF-Style Brown Pill Banner -->
+                        <div class="bg-[#6E4730] text-[#F6F4EF] rounded-full px-5 sm:px-7 py-3 shadow-xs flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-full bg-[#F6F4EF]/15 flex items-center justify-center text-[#F6F4EF] shrink-0">
+                                    ${CATEGORY_ICONS[pg.iconKey] || ''}
+                                </span>
+                                <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">${pg.titles[currentLang]}</h2>
+                            </div>
+                            <span class="text-xs font-bold bg-[#F6F4EF]/15 text-[#F6F4EF] px-3 py-1 rounded-full shrink-0">
+                                ${ui.pagePrefix} ${pg.page}
+                            </span>
+                        </div>
+
+                        <!-- Shaped Item Cards Grid -->
+                        <div class="grid ${gridClasses} gap-4 sm:gap-5">
+                            ${pg.items.map(item => renderItemCard(item, pg)).join('')}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        function renderItemCard(item, page) {
+            const qty = orders[item.id] ? orders[item.id].qty : 0;
+            const ui = UI_TEXT[currentLang];
+            const itemName = item.names[currentLang] || item.names.ckb;
+
+            return `
+                <article id="card-${item.id}" class="bg-[#EFECE4] border ${qty > 0 ? 'border-[#6E4730] ring-2 ring-[#6E4730]/20' : 'border-[#E2D9CC]'} rounded-3xl p-4 flex flex-col items-center text-center shadow-menuCard hover:-translate-y-0.5 transition">
+                    <!-- Shaped Visual Frame -->
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 ${page.frameClass} shape-well shadow-shapeInset p-2.5 mb-3 flex items-center justify-center overflow-hidden">
+                        ${getItemArtwork(item.art)}
+                    </div>
+
+                    <!-- Item Name in Coffee-Brown Ink -->
+                    <h3 class="text-sm sm:text-base font-extrabold text-[#6E4730] leading-snug min-h-[2.5rem] flex items-center justify-center">
+                        ${itemName}
+                    </h3>
+
+                    <!-- Price -->
+                    <div class="mt-1 mb-3 text-base sm:text-lg font-extrabold text-[#4A2E1B]">
+                        ${formatNum(item.price)} <span class="text-xs font-bold text-[#8A654D]">${ui.currency}</span>
+                    </div>
+
+                    <!-- Quantity / Add Controls -->
+                    <div class="w-full mt-auto pt-2.5 border-t border-[#E2D9CC] flex items-center justify-center">
+                        ${qty > 0 ? `
+                            <div class="inline-flex items-center gap-2 bg-[#F6F4EF] border border-[#6E4730] rounded-2xl px-2 py-1">
+                                <button type="button" onclick="changeQty('${item.id}', -1)" aria-label="Decrease"
+                                        class="w-7 h-7 rounded-xl bg-[#EFECE4] hover:bg-[#E2D9CC] text-[#4A2E1B] font-extrabold flex items-center justify-center transition">
+                                    −
+                                </button>
+                                <span class="min-w-[1.5rem] text-center text-sm font-extrabold text-[#4A2E1B]">${qty}</span>
+                                <button type="button" onclick="changeQty('${item.id}', 1)" aria-label="Increase"
+                                        class="w-7 h-7 rounded-xl bg-[#6E4730] hover:bg-[#4A2E1B] text-[#F6F4EF] font-extrabold flex items-center justify-center transition">
+                                    +
+                                </button>
+                            </div>
+                        ` : `
+                            <button type="button" onclick="changeQty('${item.id}', 1)"
+                                    class="w-full py-2 px-3 rounded-2xl bg-[#6E4730] hover:bg-[#4A2E1B] text-[#F6F4EF] text-xs sm:text-sm font-bold transition active:scale-95">
+                                + ${ui.addBtn}
+                            </button>
+                        `}
+                    </div>
+                </article>
+            `;
+        }
+
+        // =====================================================================
+        // ORDERS LOGIC & CENTERED MODAL (NO WhatsApp, Copy, or Print)
+        // =====================================================================
+        function changeQty(itemId, delta) {
+            const lookup = getItemById(itemId);
+            if (!lookup) return;
+
+            const currentQty = orders[itemId] ? orders[itemId].qty : 0;
+            const nextQty = currentQty + delta;
+
+            if (nextQty <= 0) {
+                delete orders[itemId];
+            } else {
+                orders[itemId] = { item: lookup.item, page: lookup.page, qty: nextQty };
+            }
+
+            updateOrdersBadge();
+            renderMenuPages();
+            if (isModalVisible('ordersModal')) {
+                renderOrdersModal();
+            }
+        }
+
+        function removeOrder(itemId) {
+            delete orders[itemId];
+            updateOrdersBadge();
+            renderMenuPages();
+            renderOrdersModal();
+        }
+
+        function clearOrders() {
+            orders = {};
+            updateOrdersBadge();
+            renderMenuPages();
+            renderOrdersModal();
+        }
+
+        function updateOrdersBadge() {
+            const entries = Object.values(orders);
+            const totalCount = entries.reduce((acc, entry) => acc + entry.qty, 0);
+            document.getElementById('ordersBadge').textContent = totalCount;
+        }
+
+        function isModalVisible(modalId) {
+            const el = document.getElementById(modalId);
+            return el && el.style.display === 'flex';
+        }
+
+        function openOrdersModal() {
+            renderOrdersModal();
+            const modal = document.getElementById('ordersModal');
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex';
+        }
+
+        function closeOrdersModal() {
+            const modal = document.getElementById('ordersModal');
+            modal.classList.add('hidden');
+            modal.style.display = 'none';
+        }
+
+        function renderOrdersModal() {
+            const container = document.getElementById('ordersItemsContainer');
+            const totalEl = document.getElementById('ordersTotalAmount');
+            const ui = UI_TEXT[currentLang];
+            const entries = Object.values(orders);
+
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="py-10 text-center text-sm font-semibold text-[#8A654D]">
+                        ${ui.emptyOrders}
+                    </div>
+                `;
+                totalEl.textContent = `0 ${ui.currency}`;
+                return;
+            }
+
+            let grandTotal = 0;
+            container.innerHTML = entries.map(({ item, qty }) => {
+                const lineTotal = item.price * qty;
+                grandTotal += lineTotal;
+                const name = item.names[currentLang] || item.names.ckb;
+
+                return `
+                    <div class="bg-[#EFECE4] border border-[#E2D9CC] rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="text-sm font-extrabold text-[#4A2E1B] truncate">${name}</div>
+                            <div class="text-xs font-bold text-[#8A654D] mt-0.5">
+                                ${formatNum(item.price)} × ${qty} = <span class="text-[#6E4730]">${formatNum(lineTotal)} ${ui.currency}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="changeQty('${item.id}', -1)"
+                                    class="w-7 h-7 rounded-xl bg-[#F6F4EF] hover:bg-[#E2D9CC] text-[#4A2E1B] font-extrabold flex items-center justify-center transition">
+                                −
+                            </button>
+                            <span class="w-6 text-center text-sm font-extrabold text-[#4A2E1B]">${qty}</span>
+                            <button type="button" onclick="changeQty('${item.id}', 1)"
+                                    class="w-7 h-7 rounded-xl bg-[#6E4730] hover:bg-[#4A2E1B] text-[#F6F4EF] font-extrabold flex items-center justify-center transition">
+                                +
+                            </button>
+                            <button type="button" onclick="removeOrder('${item.id}')" aria-label="Remove"
+                                    class="w-7 h-7 rounded-xl bg-[#F6F4EF] hover:bg-[#E2D9CC] text-[#6E4730] text-xs font-bold flex items-center justify-center transition">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `${formatNum(grandTotal)} ${ui.currency}`;
+        }
+
+        // =====================================================================
+        // CENTERED MENU LIST MODAL (Jump to Item or Add to Order)
+        // =====================================================================
+        function openMenuListModal() {
+            renderMenuListModal();
+            const modal = document.getElementById('menuListModal');
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex';
+        }
+
+        function closeMenuListModal() {
+            const modal = document.getElementById('menuListModal');
+            modal.classList.add('hidden');
+            modal.style.display = 'none';
+        }
+
+        function jumpToMenuItem(pageIndex, itemId) {
+            closeMenuListModal();
+            currentPageIndex = pageIndex;
+            renderCategoryStrip();
+            renderMenuPages();
+
+            setTimeout(() => {
+                const card = document.getElementById(`card-${itemId}`);
+                if (card) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.classList.add('ring-2', 'ring-[#6E4730]');
+                    setTimeout(() => card.classList.remove('ring-2', 'ring-[#6E4730]'), 1200);
+                }
+            }, 60);
+        }
+
+        function renderMenuListModal() {
+            const body = document.getElementById('menuListModalBody');
+            const ui = UI_TEXT[currentLang];
+
+            body.innerHTML = MENU_PAGES.map((pg, pIdx) => `
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between bg-[#6E4730] text-[#F6F4EF] px-4 py-2 rounded-2xl">
+                        <span class="text-sm font-extrabold">${pg.titles[currentLang]}</span>
+                        <span class="text-xs font-bold opacity-85">${ui.pagePrefix} ${pg.page}</span>
+                    </div>
+                    <div class="divide-y divide-[#E2D9CC] bg-[#EFECE4] border border-[#E2D9CC] rounded-2xl overflow-hidden">
+                        ${pg.items.map(item => {
+                            const name = item.names[currentLang] || item.names.ckb;
+                            const qty = orders[item.id] ? orders[item.id].qty : 0;
+                            return `
+                                <div class="px-4 py-2.5 flex items-center justify-between gap-2">
+                                    <button type="button" onclick="jumpToMenuItem(${pIdx}, '${item.id}')"
+                                            class="text-start flex-1 min-w-0 group">
+                                        <span class="text-sm font-bold text-[#4A2E1B] group-hover:text-[#6E4730] transition truncate block">
+                                            ${name}
+                                        </span>
+                                        <span class="text-xs font-bold text-[#8A654D]">
+                                            ${formatNum(item.price)} ${ui.currency}
+                                        </span>
+                                    </button>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        ${qty > 0 ? `<span class="text-xs font-extrabold bg-[#F6F4EF] text-[#6E4730] border border-[#E2D9CC] px-2 py-0.5 rounded-full">×${qty}</span>` : ''}
+                                        <button type="button" onclick="changeQty('${item.id}', 1)"
+                                                class="px-3 py-1 rounded-xl bg-[#6E4730] hover:bg-[#4A2E1B] text-[#F6F4EF] text-xs font-bold transition">
+                                            + ${ui.addBtn}
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize with Sorani Kurdish ('ckb')
+        setLanguage('ckb');
+    </script>
+</body>
+</html>
